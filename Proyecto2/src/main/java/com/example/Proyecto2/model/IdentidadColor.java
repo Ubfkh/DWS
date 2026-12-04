@@ -1,6 +1,28 @@
 package com.example.Proyecto2.model;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.List;
+
+@Entity
+@Table(name="identidadColor")
+@Getter
+@Setter
+@NoArgsConstructor
 public class IdentidadColor {
 
-    
+    @Id
+    private byte id;
+
+    @Column(nullable = false, unique = true)
+    private String nombre;
+
+    @OneToMany(mappedBy = "identidadColor")
+    private List<Carta> cartas;
+
+    @OneToMany(mappedBy = "identidadColor")
+    private List<Mazo> mazos;
 }
