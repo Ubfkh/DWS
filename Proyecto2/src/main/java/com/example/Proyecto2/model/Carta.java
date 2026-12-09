@@ -38,7 +38,7 @@ public class Carta {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "identidadColor_id", nullable = false)
-    private byte identidadColor;
+    private IdentidadColor identidadColor;
 
     @ManyToMany(mappedBy = "cartas")
     private Set<Mazo> mazos = new HashSet<>();

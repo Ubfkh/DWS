@@ -18,13 +18,15 @@ public class Mazo {
     @Id
     private long id;
 
+    @Column(nullable = false)
+    private String nombre;
+
+    @Column(nullable = false)
+    private Carta comandante;
+
     @ManyToOne(optional = false)
     @JoinColumn(name = "identidadColor_id", nullable = false)
     private byte identidadColor;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "formato_id", nullable = false)
-    private byte formato;
 
     @ManyToMany
     @JoinTable(

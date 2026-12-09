@@ -20,6 +20,9 @@ public class IdentidadColor {
     @Column(nullable = false, unique = true)
     private String nombre;
 
+    @Column(nullable = false, unique = true)
+    private String colores;
+
     @OneToMany(mappedBy = "identidadColor")
     private List<Carta> cartas;
 
