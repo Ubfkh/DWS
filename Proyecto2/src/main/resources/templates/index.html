@@ -1,10 +1,219 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTG - Multiverso</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background:
+                    radial-gradient(ellipse at top, #293447 0%, #111827 50%, #080c14 100%);
+            color: #f5f0e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 45px;
+            margin-bottom: 10px;
+            color: #d6b66e;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: #e7c77e;
+            letter-spacing: 5px;
+            text-shadow: 0 0 25px rgba(214, 182, 110, 0.3);
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #aab3c2;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d6b66e, transparent);
+            margin: 35px auto 50px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 35px 22px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #e7c77e;
+            box-shadow: 0 15px 40px rgba(214, 182, 110, 0.15);
+        }
+
+        .card-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #aab3c2;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            box-shadow: 0 0 20px rgba(214, 182, 110, 0.3);
+        }
+
+        footer {
+            margin-top: 55px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 750px) {
+            .cards {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: auto;
+            }
+
+            h1 {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
+<div class="container">
+
+    <div class="logo">✧</div>
+
+    <h1>MAGIC MULTIVERSE</h1>
+
+    <p class="subtitle">Explora el universo de Magic: The Gathering</p>
+
+    <div class="divider"></div>
+
+    <div class="cards">
+
+        <!-- CARTAS -->
+        <div class="card">
+            <div>
+                <div class="card-icon">🃏</div>
+                <h2>Cartas</h2>
+                <p>
+                    Descubre, consulta y explora las cartas
+                    que forman parte del multiverso.
+                </p>
+            </div>
+
+            <a th:href="@{/cartas}" class="btn">
+                EXPLORAR CARTAS
+            </a>
+        </div>
+
+        <!-- MAZOS -->
+        <div class="card">
+            <div>
+                <div class="card-icon">📚</div>
+                <h2>Mazos</h2>
+                <p>
+                    Consulta y descubre diferentes mazos
+                    para tus próximas partidas.
+                </p>
+            </div>
+
+            <a th:href="@{/mazos}" class="btn">
+                VER MAZOS
+            </a>
+        </div>
+
+        <!-- IDENTIDADES DE COLOR -->
+        <div class="card">
+            <div>
+                <div class="card-icon">🔮</div>
+                <h2>Identidades de color</h2>
+                <p>
+                    Explora los cinco colores de Magic
+                    y sus diferentes combinaciones.
+                </p>
+            </div>
+
+            <a th:href="@{/identidadesDeColor}" class="btn">
+                DESCUBRIR COLORES
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · TU MULTIVERSO
+    </footer>
+
+</div>
 
 </body>
 </html>

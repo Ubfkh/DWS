@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTG - Nueva carta</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(
+                    ellipse at top,
+                    #293447 0%,
+                    #111827 50%,
+                    #080c14 100%
+            );
+            color: #f5f0e6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 45px;
+            margin-bottom: 10px;
+            color: #d6b66e;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #e7c77e;
+            letter-spacing: 4px;
+            text-shadow: 0 0 25px rgba(214, 182, 110, 0.3);
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #aab3c2;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(
+                    90deg,
+                    transparent,
+                    #d6b66e,
+                    transparent
+            );
+            margin: 30px auto 40px;
+        }
+
+        .form-container {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            color: #e7c77e;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #e58b8b;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            background: #111a28;
+            border: 1px solid rgba(214, 182, 110, 0.3);
+            border-radius: 7px;
+            color: #f5f0e6;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #e7c77e;
+            box-shadow: 0 0 12px rgba(214, 182, 110, 0.15);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #687386;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #111a28;
+            color: #f5f0e6;
+        }
+
+        .optional {
+            color: #8290a4;
+            font-size: 0.8rem;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            margin-left: 5px;
+        }
+
+        .error {
+            display: block;
+            color: #f08c8c;
+            font-size: 0.82rem;
+            margin-top: 7px;
+        }
+
+        .field-error {
+            border-color: #e57373 !important;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .save-btn {
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+        }
+
+        .save-btn:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            box-shadow: 0 0 20px rgba(214, 182, 110, 0.3);
+        }
+
+        .back-btn {
+            color: #e7c77e;
+            background: transparent;
+            border: 1px solid rgba(214, 182, 110, 0.5);
+        }
+
+        .back-btn:hover {
+            background: rgba(214, 182, 110, 0.1);
+            border-color: #e7c77e;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 550px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            h1 {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">✧</div>
+
+        <h1>NUEVA CARTA</h1>
+
+        <p class="subtitle">
+            Añade una nueva carta al multiverso
+        </p>
+
+        <div class="divider"></div>
+    </header>
+
+    <div class="form-container">
+
+        <form th:action="@{/cartas/nuevaCarta}"
+              th:object="${cartaDto}"
+              method="post">
+
+            <!-- NOMBRE -->
+            <div class="form-group">
+
+                <label for="name">
+                    Nombre <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       placeholder="Ej. Black Lotus"
+                       th:classappend="${#fields.hasErrors('name')} ? 'field-error'">
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('name')}"
+                      th:errors="*{name}">
+                </span>
+
+            </div>
+
+            <!-- COSTE DE MANÁ -->
+            <div class="form-group">
+
+                <label for="mana_cost">
+                    Coste de maná <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="mana_cost"
+                       th:field="*{mana_cost}"
+                       placeholder="Ej. {2}{W}{W}"
+                       th:classappend="${#fields.hasErrors('mana_cost')} ? 'field-error'">
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('mana_cost')}"
+                      th:errors="*{mana_cost}">
+                </span>
+
+            </div>
+
+            <!-- LÍNEA DE TIPO -->
+            <div class="form-group">
+
+                <label for="type_line">
+                    Línea de tipo <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="type_line"
+                       th:field="*{type_line}"
+                       placeholder="Ej. Legendary Artifact"
+                       th:classappend="${#fields.hasErrors('type_line')} ? 'field-error'">
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('type_line')}"
+                      th:errors="*{type_line}">
+                </span>
+
+            </div>
+
+            <!-- TEXTO ORACLE -->
+            <div class="form-group">
+
+                <label for="oracle_text">
+                    Texto Oracle
+                    <span class="optional">(Opcional)</span>
+                </label>
+
+                <textarea id="oracle_text"
+                          th:field="*{oracle_text}"
+                          placeholder="Introduce las habilidades y el texto de la carta..."></textarea>
+
+            </div>
+
+            <!-- FUERZA Y RESISTENCIA -->
+            <div class="stats-container">
+
+                <div class="form-group">
+
+                    <label for="power">
+                        Fuerza
+                        <span class="optional">(Opcional)</span>
+                    </label>
+
+                    <input type="text"
+                           id="power"
+                           th:field="*{power}"
+                           placeholder="Ej. 2 o *+1"
+                           th:classappend="${#fields.hasErrors('power')} ? 'field-error'">
+
+                    <span class="error"
+                          th:if="${#fields.hasErrors('power')}"
+                          th:errors="*{power}">
+                    </span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="toughness">
+                        Resistencia
+                        <span class="optional">(Opcional)</span>
+                    </label>
+
+                    <input type="text"
+                           id="toughness"
+                           th:field="*{toughness}"
+                           placeholder="Ej. 3 o *+2"
+                           th:classappend="${#fields.hasErrors('toughness')} ? 'field-error'">
+
+                    <span class="error"
+                          th:if="${#fields.hasErrors('toughness')}"
+                          th:errors="*{toughness}">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- IDENTIDAD DE COLOR -->
+            <div class="form-group">
+
+                <label for="identidadColor">
+                    Identidad de color <span class="required">*</span>
+                </label>
+
+                <select id="identidadColor"
+                        th:field="*{identidadColor}"
+                        th:classappend="${#fields.hasErrors('identidadColor')} ? 'field-error'">
+
+                    <option value="0" disabled>
+                        Selecciona una identidad de color
+                    </option>
+
+                    <option th:each="identidad : ${identidadesColor}"
+                            th:value="${identidad.id}"
+                            th:text="${identidad.nombre + ' (' + identidad.colores + ')'}">
+                    </option>
+
+                </select>
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('identidadColor')}"
+                      th:errors="*{identidadColor}">
+                </span>
+
+            </div>
+
+            <!-- BOTONES -->
+            <div class="buttons">
+
+                <button type="submit" class="btn save-btn">
+                    GUARDAR CARTA
+                </button>
+
+                <a th:href="@{/cartas}" class="btn back-btn">
+                    CANCELAR
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · TU MULTIVERSO
+    </footer>
+
+</div>
+
+</body>
+</html>

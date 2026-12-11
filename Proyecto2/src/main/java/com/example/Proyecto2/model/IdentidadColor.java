@@ -15,12 +15,13 @@ import java.util.List;
 public class IdentidadColor {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private byte id;
 
     @Column(nullable = false, unique = true)
     private String nombre;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String colores;
 
     @OneToMany(mappedBy = "identidadColor")

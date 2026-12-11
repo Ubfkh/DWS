@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MTG - Mazos</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background:
+                    radial-gradient(ellipse at top, #293447 0%, #111827 50%, #080c14 100%);
+            color: #f5f0e6;
+            padding: 40px 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: #e7c77e;
+            letter-spacing: 5px;
+            text-shadow: 0 0 25px rgba(214, 182, 110, 0.3);
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #aab3c2;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d6b66e, transparent);
+            margin: 30px auto 40px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            box-shadow: 0 0 20px rgba(214, 182, 110, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .btn-back {
+            color: #e7c77e;
+            background: transparent;
+            border: 1px solid rgba(214, 182, 110, 0.5);
+        }
+
+        .btn-back:hover {
+            background: rgba(214, 182, 110, 0.1);
+        }
+
+        .mazos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 30px 25px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #e7c77e;
+            box-shadow: 0 15px 40px rgba(214, 182, 110, 0.15);
+        }
+
+        .card-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .card p {
+            color: #aab3c2;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .card .btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 50px 20px;
+            color: #aab3c2;
+        }
+
+        .empty-message h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            margin-top: 55px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 850px) {
+            .mazos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .mazos {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: auto;
+            }
+
+            .top-actions {
+                flex-direction: column;
+            }
+
+            .top-actions .btn {
+                width: 100%;
+            }
+
+            h1 {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card-icon">📚</div>
+
+    <h1>MAZOS</h1>
+
+    <p class="subtitle">
+        Descubre y administra tus mazos del multiverso
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- BOTONES SUPERIORES -->
+    <div class="top-actions">
+
+        <a th:href="@{/}" class="btn btn-back">
+            ← VOLVER AL INICIO
+        </a>
+
+        <a th:href="@{/mazos/nuevoMazo}" class="btn">
+            + CREAR NUEVO MAZO
+        </a>
+
+    </div>
+
+    <!-- LISTADO DE MAZOS -->
+    <div class="mazos">
+
+        <!-- Si existen mazos -->
+        <div class="card" th:each="mazo : ${mazos}">
+
+            <div>
+                <div class="card-icon">🃏</div>
+
+                <h2 th:text="${mazo.nombre}">
+                    Nombre del mazo
+                </h2>
+
+                <p>
+                    <strong>Identidad de color:</strong>
+                    <span th:text="${mazo.identidadColor.nombre}">
+                        Identidad
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Número de cartas:</strong>
+                    <span th:text="${#sets.size(mazo.cartas)}">
+                        0
+                    </span>
+                </p>
+            </div>
+
+            <a th:href="@{/mazos/{id}(id=${mazo.id})}"
+               class="btn">
+                VER MAZO
+            </a>
+
+        </div>
+
+        <!-- Si no existen mazos -->
+        <div class="empty-message"
+             th:if="${#lists.isEmpty(mazos)}">
+
+            <div class="card-icon">📖</div>
+
+            <h2>Tu biblioteca está vacía</h2>
+
+            <p>
+                Todavía no tienes ningún mazo registrado.
+                ¡Crea tu primer mazo y comienza tu aventura!
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · TU MULTIVERSO
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -16,17 +16,15 @@ import java.util.Set;
 public class Mazo {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @Column(nullable = false)
     private String nombre;
 
-    @Column(nullable = false)
-    private Carta comandante;
-
     @ManyToOne(optional = false)
     @JoinColumn(name = "identidadColor_id", nullable = false)
-    private byte identidadColor;
+    private IdentidadColor identidadColor;
 
     @ManyToMany
     @JoinTable(

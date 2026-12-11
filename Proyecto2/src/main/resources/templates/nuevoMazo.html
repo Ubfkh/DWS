@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MTG - Crear mazo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background:
+                    radial-gradient(ellipse at top, #293447 0%, #111827 50%, #080c14 100%);
+            color: #f5f0e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 55px;
+            margin-bottom: 15px;
+            color: #d6b66e;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #e7c77e;
+            letter-spacing: 4px;
+            text-shadow: 0 0 25px rgba(214, 182, 110, 0.3);
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #aab3c2;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d6b66e, transparent);
+            margin: 30px auto 40px;
+        }
+
+        .form-card {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
+        .form-card h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #e7c77e;
+            margin-bottom: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 7px;
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            background: #111a28;
+            color: #f5f0e6;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #e7c77e;
+            box-shadow: 0 0 15px rgba(214, 182, 110, 0.15);
+        }
+
+        input::placeholder {
+            color: #687386;
+        }
+
+        .error {
+            display: block;
+            color: #ff8585;
+            font-size: 0.85rem;
+            margin-top: 9px;
+        }
+
+        .error-general {
+            background: rgba(180, 50, 50, 0.15);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            color: #ff8585;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            box-shadow: 0 0 20px rgba(214, 182, 110, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .btn-back {
+            color: #e7c77e;
+            background: transparent;
+            border: 1px solid rgba(214, 182, 110, 0.5);
+        }
+
+        .btn-back:hover {
+            background: rgba(214, 182, 110, 0.1);
+        }
+
+        footer {
+            margin-top: 45px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            h1 {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">✧</div>
+
+    <h1>CREAR MAZO</h1>
+
+    <p class="subtitle">
+        Da forma a una nueva estrategia dentro del multiverso
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="form-card">
+
+        <h2>Nuevo mazo</h2>
+
+        <form th:action="@{/mazos/nuevoMazo}"
+              th:object="${mazoDto}"
+              method="post">
+
+            <!-- ERRORES GENERALES -->
+            <div class="error-general"
+                 th:if="${#fields.hasGlobalErrors()}"
+                 th:each="error : ${#fields.globalErrors()}"
+                 th:text="${error}">
+            </div>
+
+            <!-- NOMBRE DEL MAZO -->
+            <div class="form-group">
+
+                <label for="nombre">
+                    Nombre del mazo
+                </label>
+
+                <input type="text"
+                       id="nombre"
+                       th:field="*{nombre}"
+                       placeholder="Ej. Dragones del Multiverso"
+                       required>
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('nombre')}"
+                      th:errors="*{nombre}">
+                </span>
+
+            </div>
+
+            <!-- BOTONES -->
+            <div class="buttons">
+
+                <a th:href="@{/mazos}" class="btn btn-back">
+                    CANCELAR
+                </a>
+
+                <button type="submit" class="btn">
+                    CREAR MAZO
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · TU MULTIVERSO
+    </footer>
+
+</div>
+
+</body>
+</html>

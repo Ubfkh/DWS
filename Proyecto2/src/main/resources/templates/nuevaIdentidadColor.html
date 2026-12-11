@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nueva Identidad de Color - MTG</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(ellipse at top, #293447, #111827 60%, #080c14);
+            color: #f5f0e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 5vw, 2.7rem);
+            color: #e7c77e;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            color: #aab3c2;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d6b66e, transparent);
+            margin: 25px auto;
+        }
+
+        .form-card {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .form-icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #e7c77e;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 7px;
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            background: #101927;
+            color: #f5f0e6;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #e7c77e;
+            box-shadow: 0 0 12px rgba(214, 182, 110, 0.15);
+        }
+
+        input::placeholder {
+            color: #687386;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 8px;
+            color: #8490a3;
+            font-size: 0.85rem;
+        }
+
+        .error {
+            display: block;
+            color: #ff8585;
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+
+        .input-error {
+            border-color: #ff8585;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            border: none;
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(214, 182, 110, 0.2);
+        }
+
+        .btn-secondary {
+            color: #d6b66e;
+            background: transparent;
+            border: 1px solid #b9954e;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(214, 182, 110, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>NUEVA IDENTIDAD</h1>
+        <p class="subtitle">Añade una nueva combinación al multiverso</p>
+        <div class="divider"></div>
+    </header>
+
+    <div class="form-card">
+
+        <div class="form-icon">🔮</div>
+
+        <form th:action="@{/identidadesDeColor/nuevaIdentidadColor}"
+              th:object="${identidadColorDto}"
+              method="post">
+
+            <!-- Nombre -->
+            <div class="form-group">
+
+                <label for="nombre">Nombre de la identidad</label>
+
+                <input type="text"
+                       id="nombre"
+                       th:field="*{nombre}"
+                       th:classappend="${#fields.hasErrors('nombre')} ? 'input-error' : ''"
+                       placeholder="Ej: Azorius, Rakdos, Golgari...">
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('nombre')}"
+                      th:errors="*{nombre}">
+                </span>
+
+            </div>
+
+            <!-- Colores -->
+            <div class="form-group">
+
+                <label for="colores">Colores</label>
+
+                <input type="text"
+                       id="colores"
+                       th:field="*{colores}"
+                       th:classappend="${#fields.hasErrors('colores')} ? 'input-error' : ''"
+                       placeholder="Ej: W U, B R, G W...">
+
+                <span class="help-text">
+                    W = Blanco · U = Azul · B = Negro ·
+                    R = Rojo · G = Verde
+                </span>
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('colores')}"
+                      th:errors="*{colores}">
+                </span>
+
+            </div>
+
+            <!-- Botones -->
+            <div class="buttons">
+
+                <a th:href="@{/identidadesDeColor}"
+                   class="btn btn-secondary">
+                    CANCELAR
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    GUARDAR IDENTIDAD
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · EL PODER DE LOS COLORES
+    </footer>
+
+</div>
+
+</body>
+</html>

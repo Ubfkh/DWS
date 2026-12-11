@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Identidades de Color - MTG</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(ellipse at top, #293447, #111827 60%, #080c14);
+            color: #f5f0e6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #e7c77e;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #aab3c2;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d6b66e, transparent);
+            margin: 30px auto;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .top-actions h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            font-size: 1.4rem;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(214, 182, 110, 0.2);
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #d6b66e;
+            border: 1px solid #b9954e;
+        }
+
+        .btn-back:hover {
+            background: rgba(214, 182, 110, 0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .identity-card {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.3);
+            border-radius: 13px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .identity-card:hover {
+            transform: translateY(-7px);
+            border-color: #e7c77e;
+            box-shadow: 0 12px 30px rgba(214, 182, 110, 0.12);
+        }
+
+        .identity-icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .identity-card h3 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .colors {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(214, 182, 110, 0.1);
+            border: 1px solid rgba(214, 182, 110, 0.3);
+            border-radius: 20px;
+            color: #f5e4bd;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(32, 44, 61, 0.6);
+            border: 1px solid rgba(214, 182, 110, 0.3);
+            border-radius: 13px;
+            color: #aab3c2;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .top-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .top-actions .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>IDENTIDADES DE COLOR</h1>
+        <p class="subtitle">Los cinco colores y sus infinitas combinaciones</p>
+        <div class="divider"></div>
+    </header>
+
+    <div class="top-actions">
+
+        <a th:href="@{/}" class="btn btn-back">
+            ← VOLVER AL INICIO
+        </a>
+
+        <h2>El multiverso de colores</h2>
+
+        <a th:href="@{/identidadesDeColor/nuevaIdentidadColor}" class="btn">
+            + NUEVA IDENTIDAD
+        </a>
+
+    </div>
+
+    <!-- Listado de identidades -->
+    <div class="grid"
+         th:if="${not #lists.isEmpty(identidadesDeColor)}">
+
+        <div class="identity-card"
+             th:each="identidad : ${identidadesDeColor}">
+
+            <div class="identity-icon">🔮</div>
+
+            <h3 th:text="${identidad.nombre}">
+                Nombre de identidad
+            </h3>
+
+            <div class="colors"
+                 th:text="${identidad.colores}">
+                W U B R G
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Cuando no existen identidades -->
+    <div class="empty"
+         th:if="${#lists.isEmpty(identidadesDeColor)}">
+
+        <div class="empty-icon">🔮</div>
+
+        <h2>No hay identidades de color todavía</h2>
+
+        <p style="margin-top: 12px;">
+            El multiverso está esperando nuevas combinaciones.
+        </p>
+
+        <a th:href="@{/identidadesDeColor/nuevaIdentidadColor}"
+           class="btn"
+           style="margin-top: 25px;">
+            CREAR PRIMERA IDENTIDAD
+        </a>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · EL PODER DE LOS COLORES
+    </footer>
+
+</div>
+
+</body>
+</html>

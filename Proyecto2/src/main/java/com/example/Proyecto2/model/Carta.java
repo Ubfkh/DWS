@@ -16,6 +16,7 @@ import java.util.Set;
 public class Carta {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @Column(nullable = false)

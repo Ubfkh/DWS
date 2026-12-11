@@ -13,7 +13,4 @@ public class MazoDto {
 
     @NotBlank(message = "El mazo tiene que tener un nombre")
     private String nombre;
-
-    @NotBlank(message = "El mazo tiene que tener un comandante")
-    private Carta comandante;
 }

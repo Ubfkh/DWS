@@ -3,6 +3,7 @@ package com.example.Proyecto2.dto;
 import com.example.Proyecto2.model.IdentidadColor;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -41,6 +42,6 @@ public class CartaDto {
         return toughness.matches("^(\\d+|\\*([+-]\\d+)?)$");
     }
 
-    @NotBlank(message = "Selecciona una identidad de color")
+    @NotNull(message = "Selecciona una identidad de color")
     private byte identidadColor;
 }

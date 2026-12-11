@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTG - Cartas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(
+                    ellipse at top,
+                    #293447 0%,
+                    #111827 50%,
+                    #080c14 100%
+            );
+            color: #f5f0e6;
+            padding: 40px 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 45px;
+            margin-bottom: 10px;
+            color: #d6b66e;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: #e7c77e;
+            letter-spacing: 5px;
+            text-shadow: 0 0 25px rgba(214, 182, 110, 0.3);
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #aab3c2;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(
+                    90deg,
+                    transparent,
+                    #d6b66e,
+                    transparent
+            );
+            margin: 30px auto 40px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .total {
+            color: #aab3c2;
+            font-size: 0.95rem;
+        }
+
+        .total span {
+            color: #e7c77e;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #ffe6a3, #d6b66e);
+            box-shadow: 0 0 20px rgba(214, 182, 110, 0.3);
+        }
+
+        .add-btn {
+            text-decoration: none;
+            color: #111827;
+            background: linear-gradient(135deg, #a8c686, #719b55);
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #c5e6a1, #8ebc6d);
+            box-shadow: 0 0 20px rgba(142, 188, 109, 0.3);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #e7c77e;
+            box-shadow: 0 15px 40px rgba(214, 182, 110, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            font-size: 1.25rem;
+        }
+
+        .mana {
+            color: #e7c77e;
+            font-weight: 600;
+            background: rgba(214, 182, 110, 0.1);
+            border: 1px solid rgba(214, 182, 110, 0.3);
+            border-radius: 20px;
+            padding: 5px 12px;
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+
+        .type {
+            color: #aab3c2;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .oracle {
+            color: #d5d9e0;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            white-space: pre-line;
+            margin-bottom: 20px;
+        }
+
+        .card-info {
+            border-top: 1px solid rgba(214, 182, 110, 0.2);
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .color {
+            color: #e7c77e;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .stats span {
+            color: #111827;
+            background: linear-gradient(135deg, #e7c77e, #b9954e);
+            padding: 6px 13px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(145deg, #202c3d, #111a28);
+            border: 1px solid rgba(214, 182, 110, 0.35);
+            border-radius: 15px;
+            color: #aab3c2;
+            grid-column: 1 / -1;
+        }
+
+        .empty h2 {
+            font-family: 'Cinzel', serif;
+            color: #e7c77e;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 55px;
+            color: #687386;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                margin: auto;
+            }
+
+            h1 {
+                letter-spacing: 2px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+            }
+
+            .actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">✧</div>
+
+        <h1>COLECCIÓN DE CARTAS</h1>
+
+        <p class="subtitle">
+            Descubre las cartas del multiverso
+        </p>
+
+        <div class="divider"></div>
+    </header>
+
+    <div class="top-bar">
+
+        <p class="total">
+            Cartas registradas:
+            <span th:text="${#lists.size(cartas)}">0</span>
+        </p>
+
+        <div class="actions">
+
+            <a th:href="@{/cartas/nuevaCarta}" class="add-btn">
+                + AÑADIR CARTA
+            </a>
+
+            <a th:href="@{/}" class="back-btn">
+                VOLVER AL INICIO
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <!-- Mostrar todas las cartas -->
+        <div class="card" th:each="carta : ${cartas}">
+
+            <div>
+
+                <div class="card-header">
+
+                    <h2 th:text="${carta.name}">
+                        Nombre de la carta
+                    </h2>
+
+                    <span class="mana"
+                          th:text="${carta.mana_cost}">
+                        {2}{W}
+                    </span>
+
+                </div>
+
+                <p class="type"
+                   th:text="${carta.type_line}">
+                    Tipo de carta
+                </p>
+
+                <p class="oracle"
+                   th:if="${carta.oracle_text != null and !carta.oracle_text.isEmpty()}"
+                   th:text="${carta.oracle_text}">
+                    Texto de la carta
+                </p>
+
+            </div>
+
+            <div class="card-info">
+
+                <p class="color">
+
+                    Identidad de color:
+
+                    <span th:text="${carta.identidadColor.nombre}">
+                        Blanco
+                    </span>
+
+                    -
+
+                    <span th:text="${carta.identidadColor.colores}">
+                        W
+                    </span>
+
+                </p>
+
+                <div class="stats"
+                     th:if="${carta.power != null and carta.toughness != null}">
+
+                    <span th:text="${carta.power + ' / ' + carta.toughness}">
+                        2 / 2
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Si no hay cartas -->
+        <div class="empty" th:if="${#lists.isEmpty(cartas)}">
+
+            <h2>No hay cartas disponibles</h2>
+
+            <p>
+                Todavía no se han registrado cartas en el multiverso.
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        MAGIC: THE GATHERING · TU MULTIVERSO
+    </footer>
+
+</div>
+
+</body>
+</html>
