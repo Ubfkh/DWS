@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -118,6 +119,18 @@
             box-shadow: 0 15px 40px rgba(214, 182, 110, 0.15);
         }
 
+        /* Toda la tarjeta funciona como enlace */
+        .deck-link {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .deck-link:focus-visible {
+            outline: 2px solid #e7c77e;
+            outline-offset: 4px;
+        }
+
         .card-icon {
             font-size: 50px;
             margin-bottom: 15px;
@@ -136,11 +149,6 @@
             line-height: 1.7;
             font-size: 0.95rem;
             margin-bottom: 12px;
-        }
-
-        .card .btn {
-            width: 100%;
-            margin-top: 20px;
         }
 
         .empty-message {
@@ -210,7 +218,7 @@
     <!-- BOTONES SUPERIORES -->
     <div class="top-actions">
 
-        <a th:href="@{/}" class="btn btn-back">
+        <a th:href="@{ / }" class="btn btn-back">
             ← VOLVER AL INICIO
         </a>
 
@@ -223,8 +231,10 @@
     <!-- LISTADO DE MAZOS -->
     <div class="mazos">
 
-        <!-- Si existen mazos -->
-        <div class="card" th:each="mazo : ${mazos}">
+        <!-- Cada mazo es una tarjeta completamente clicable -->
+        <a th:each="mazo : ${mazos}"
+           th:href="@{/mazos/{id}(id=${mazo.id})}"
+           class="card deck-link">
 
             <div>
                 <div class="card-icon">🃏</div>
@@ -248,12 +258,7 @@
                 </p>
             </div>
 
-            <a th:href="@{/mazos/{id}(id=${mazo.id})}"
-               class="btn">
-                VER MAZO
-            </a>
-
-        </div>
+        </a>
 
         <!-- Si no existen mazos -->
         <div class="empty-message"

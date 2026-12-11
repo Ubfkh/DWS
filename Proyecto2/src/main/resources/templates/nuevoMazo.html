@@ -242,6 +242,35 @@
 
             </div>
 
+            <!-- IDENTIDAD DE COLOR -->
+            <div class="form-group">
+
+                <label for="identidadColor">
+                    Identidad de color <span class="required">*</span>
+                </label>
+
+                <select id="identidadColor"
+                        th:field="*{identidadColor}"
+                        th:classappend="${#fields.hasErrors('identidadColor')} ? 'field-error'">
+
+                    <option value="0" disabled>
+                        Selecciona una identidad de color
+                    </option>
+
+                    <option th:each="identidad : ${identidadesColor}"
+                            th:value="${identidad.id}"
+                            th:text="${identidad.nombre + ' (' + identidad.colores + ')'}">
+                    </option>
+
+                </select>
+
+                <span class="error"
+                      th:if="${#fields.hasErrors('identidadColor')}"
+                      th:errors="*{identidadColor}">
+                </span>
+
+            </div>
+
             <!-- BOTONES -->
             <div class="buttons">
 
